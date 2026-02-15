@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chimney Vibes Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .menu-wrapper {
+            width: 100%;
+            max-width: 450px;
+            height: 850px;
+            position: relative;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+        }
+
+        .page-1 { z-index: 2; opacity: 1; transform: translateX(0); }
+        .page-2 { z-index: 1; opacity: 0; transform: translateX(-100%); }
+
+        .show-page-2 .page-1 { opacity: 0; transform: translateX(100%); pointer-events: none; }
+        .show-page-2 .page-2 { opacity: 1; transform: translateX(0); z-index: 3; }
+
+        .header {
+            background: linear-gradient(135deg, #f06292, #ec407a);
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+        }
+
+        .category-header {
+            background: #fdf2f2;
+            border-right: 6px solid #ec407a;
+            padding: 12px 15px;
+            margin: 20px 10px 10px;
+            font-weight: 900;
+            color: #ad1457;
+            font-size: 1.1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-bottom: 1px dashed #f8bbd0;
+        }
+
+        .price-bubble {
+            background: #ec407a;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* حاوية عرض الصور الثابتة */
+        .photo-container {
+            width: 90%;
+            height: 180px;
+            margin: 15px auto;
+            border: 4px solid #f8bbd0;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .content-scroll {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-bottom: 30px;
+        }
+
+        .bottom-nav {
+            background: #f06292;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1.2rem;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .footer-info {
+            background: #1e272e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-top: 5px solid #ec407a;
+        }
+
+        .drip {
+            height: 12px;
+            background: radial-gradient(circle, #ec407a 60%, transparent 60%);
+            background-size: 18px 24px;
+            background-position: 0 -12px;
+        }
+    </style>
+</head>
+<body class="show-page-1">
+
+    <div class="menu-wrapper">
+        
+        <!-- الصفحة الأولى -->
+        <div class="page page-1">
+            <div class="header">
+                <h1 class="text-4xl font-black tracking-tighter">CHIMNEY VIBES</h1>
+                <p class="text-sm opacity-90 mt-1">عالم من الحلويات المبتكرة ✨</p>
+            </div>
+            <div class="drip"></div>
+
+            <div class="content-scroll" id="scroll1">
+                <div class="category-header">🌀 فريسكا رول</div>
+                <div class="menu-item"><span>شوكليت - وايت شوكليت</span> <span class="price-bubble">15ج</span></div>
+                <div class="menu-item"><span>لوتس - نوتيلا - وايت نوتيلا</span> <span class="price-bubble">20ج</span></div>
+
+                <div class="category-header">🥞 بان كيك (12 / 24 قطعة)</div>
+                <div class="menu-item"><span>نوتيلا - وايت نوتيلا</span> <span class="price-bubble">60 / 90ج</span></div>
+                <div class="menu-item"><span>بستاشيو (فستق)</span> <span class="price-bubble">80 / 120ج</span></div>
+                 <!-- صورة 1: البان كيك -->
+                <div class="photo-container">
+                    <!-- غير اسم الصورة هنا -->
+                    <img src="pancake.jpg.jpg" alt="بان كيك" onerror="this.src='https://placehold.co/400x200?text=Pancake+Image'">
+                </div>
+
+                <div class="category-header">🥤 عصير فريش</div>
+                <div class="menu-item"><span>مانجو فريش</span> <span class="price-bubble">30ج</span></div>
+                <div class="menu-item"><span>فراولة طبيعي</span> <span class="price-bubble">25ج</span></div>
+
+                <!-- صورة 2: العصير -->
+                <div class="photo-container">
+                    <!-- غير اسم الصورة هنا -->
+                    <img src="3aseer.jpg.jpg" alt="عصير فريش" onerror="this.src='https://placehold.co/400x200?text=Fresh+Juice+Image'">
+                </div>
+
+                <div class="category-header">🍱 الميكسات</div>
+                <div class="menu-item">
+                    <div class="text-right">
+                        <p class="font-bold">ميكس نقنق</p>
+                        <p class="text-xs text-gray-500">وافل + 10 بان كيك + فريسكا + 2 صوص</p>
+                    </div>
+                    <span class="price-bubble">75ج</span>
+                </div>
+                <div class="menu-item">
+                    <div class="text-right">
+                        <p class="font-bold"> ميكس اتمزج</p>
+                        <p class="text-xs text-gray-500">وافل + 10 بان كيك + تشيمني + 2 صوص</p>
+                    </div>
+                    <span class="price-bubble">90ج</span>
+                </div>
+            </div>
+
+            <div class="bottom-nav" onclick="togglePage()">الصفحة التالية ⬅️</div>
+        </div>
+
+        <!-- الصفحة الثانية -->
+        <div class="page page-2">
+            <div class="header" style="background: #ad1457;">
+                <h2 class="text-2xl font-bold">باقي الأصناف</h2>
+            </div>
+            <div class="drip"></div>
+
+            <div class="content-scroll">
+                <div class="category-header">🥖 تشيمني رول (حلو)</div>
+                <div class="menu-item"><span>تشيمني رول (حشو باستري كريم أو صوص)</span> <span class="price-bubble">80ج</span></div>
+                <div class="menu-item"><span>تشيمني رول حشو (بستاشيو)</span> <span class="price-bubble">95ج</span></div>
+
+                <div class="category-header">🥓 تشيمني (حادق)</div>
+                <div class="menu-item"><span>سموكد تركي / سلامي / سوسيس</span> <span class="price-bubble">85ج</span></div>
+                <div class="menu-item"><span>بسطرمة</span> <span class="price-bubble">95ج</span></div>
+
+                <!-- صورة 3: التشيمني -->
+                <div class="image-container">
+                        <img src="chiminy.jpg.jpg" alt="تشيمني" class="menu-image">
+                 </div>
+  
+                <div class="category-header">✨ إضافات (Toppings)</div>
+                <div class="menu-item"><span>صوص زيادة (نوتيلا/لوتس)</span> <span class="price-bubble">15ج</span></div>
+                <div class="menu-item"><span>بولة آيس كريم</span> <span class="price-bubble">15ج</span></div>
+
+                <div class="category-header">🧇 الوافل (Waffle)</div>
+                <div class="menu-item"><span>نوتيلا / كراميل / فراولة</span> <span class="price-bubble">65ج</span></div>
+                <div class="menu-item"><span>لوتس / كيندر / فريرو</span> <span class="price-bubble">80ج</span></div>
+
+                <!-- صورة 4: الوافل -->
+                <div class="photo-container">
+                    <!-- غير اسم الصورة هنا -->
+                    <img src="wafl.jpg.jpg" alt="وافل" onerror="this.src='https://placehold.co/400x200?text=Waffle+Image'">
+                </div>
+
+                <div class="category-header">🍢 وافل استيك</div>
+                <div class="menu-item"><span>وافل استيك (حلو)</span> <span class="price-bubble">65ج</span></div>
+                <div class="menu-item"><span>وافل استيك (سوسيس)</span> <span class="price-bubble">75ج</span></div>
+            </div>
+
+            <!-- الفوتر ثابت بأسفل الصفحة الثانية -->
+            <div class="footer-info">
+                <div class="mb-2 flex items-center justify-center gap-1">
+                    <span>📍</span>
+                    <p class="text-[10px] font-bold">مدينة السلام - شارع الجامع الرئيسي - بجوار مغسلة سوبر كلين</p>
+                </div>
+                <div class="flex justify-center gap-4 border-t border-gray-700 pt-3">
+                    <div class="text-xs font-black text-pink-400">📞 01287451410</div>
+                    <div class="text-xs font-black text-pink-400">📞 01035592747</div>
+                </div>
+            </div>
+
+            <div class="bottom-nav bg-gray-700" onclick="togglePage()">⬅️ العودة للبداية</div>
+        </div>
+
+    </div>
+
+    <script>
+        function togglePage() {
+            document.body.classList.toggle('show-page-2');
+            document.querySelectorAll('.content-scroll').forEach(el => el.scrollTop = 0);
+        }
+    </script>
+</body>
+</html>
